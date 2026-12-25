@@ -1,3 +1,4 @@
+-- 2. Үе (level) нэмсэн. НЭГ удаа. Дахин ажиллуулбал хуучин new_game буцаж үүсээд алдаа гарна.
 alter table public.profiles add column if not exists level int not null default 1;
 alter table public.games add column if not exists level int not null default 1;
 delete from public.games;

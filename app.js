@@ -1,57 +1,101 @@
+// ===== 1. ЕРӨНХИЙ =====
+// $('id') = HTML доторх элементийг id-аар нь олох товчлол
 const $=id=>document.getElementById(id);
 let N=8,level=1,total=3,won=false,id,found=0,start=null,timer,t0,cells=[];
+// Google-ээс алдаатай буцаж ирсэн бол шалтгаан нь хаягийн мөрөнд байдаг
+const loginError=new URLSearchParams(location.hash.slice(1)).get('error_description')||new URLSearchParams(location.search).get('error_description');
+// Supabase холболт. Хаяг, түлхүүр нь config.js дотор байна
 const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+// Өгөгдлийн сангийн функц дуудах (db/ хавтас доторх SQL функцүүд)
 async function rpc(fn,args){const{data,error}=await db.rpc(fn,args);if(error)throw Error(error.message);return data}
 function api(path,d){
- if(path==='new')return rpc('new_game',{lv:d.lv,lang});
+ if(path==='new')return rpc('new_game',{lv:d.lv,lang,...(pass&&{pass})});
  if(path==='guess')return rpc('guess',{game:d.id,a:d.a,b:d.b});
  return rpc('top10').then(top=>({top}));
 }
-const fail=e=>$('msg').textContent=e.message;
+const fail=e=>$('msg').textContent=T(e.message);
 const fmt=s=>(s/60|0)+':'+String(s%60).padStart(2,'0');
 const item=(text,key)=>{const li=document.createElement('li');li.textContent=text;if(key)li.id='w-'+key;return li};
-const MN={'Word Search':'Үг хайх','Level':'Үе','Time':'Хугацаа','Found':'Олсон','Leaderboard':'Шилдэг тоглогчид','New game':'Шинэ тоглоом','Restart level':'Үеийг дахин эхлэх','Next level':'Дараагийн үе','Log in':'Нэвтрэх','Log out':'Гарах','Create account':'Бүртгүүлэх','I have an account':'Бүртгэлтэй юу? Нэвтрэх','Forgot password?':'Нууц үг мартсан?','Continue with Google':'Google-ээр нэвтрэх','or use email':'эсвэл имэйлээр','Username':'Хэрэглэгчийн нэр','Email':'Имэйл','Password':'Нууц үг','New password':'Шинэ нууц үг','Save password':'Нууц үг хадгалах','Playing as guest':'Зочноор тоглож байна','Level complete!':'Үе дууслаа!','Log in to play past level 10.':'10-р үеэс цааш тоглохын тулд нэвтэрнэ үү.'};
+
+// ===== 2. ХЭЛ (англи / монгол) =====
+// Шинэ орчуулга нэмэхдээ 'English':'Монгол' хэлбэрээр энд бичнэ. Монгол утга нь давхцах ёсгүй
+const MN={'Word Search':'Үг хайх','Level':'Үе','Time':'Хугацаа','Found':'Олсон','Leaderboard':'Шилдэг тоглогчид','New game':'Шинэ тоглоом','Restart level':'Үеийг дахин эхлэх','Next level':'Дараагийн үе','Log in':'Нэвтрэх','Log out':'Гарах','Create account':'Бүртгүүлэх','I have an account':'Бүртгэлтэй юу? Нэвтрэх','Forgot password?':'Нууц үг мартсан?','Continue with Google':'Google-ээр нэвтрэх','or use email':'эсвэл имэйлээр','Username':'Хэрэглэгчийн нэр','Email':'Имэйл','Password':'Нууц үг','New password':'Шинэ нууц үг','Save password':'Нууц үг хадгалах','Guest':'Зочин','Rank':'Байр','Current password':'Одоогийн нууц үг','Current password is wrong.':'Одоогийн нууц үг буруу байна.','Show':'Харах','Hide':'Нуух','Use both letters and numbers.':'Үсэг, тоо хоёуланг нь оруулна уу.','This password is too easy to guess.':'Энэ нууц үгийг таахад хэт амархан байна.','Too many requests. Wait a minute.':'Хэт олон оролдлоо. Нэг минут хүлээнэ үү.','Too fast. Try again.':'Хэт хурдан байна. Дахин оролдоно уу.','Level complete!':'Үе дууслаа!','Log in to play past level 10.':'10-р үеэс цааш тоглохын тулд нэвтэрнэ үү.',
+ 'Profile':'Миний мэдээлэл','Player name':'Тоглогчийн нэр','Save':'Хадгалах',
+ 'Your passed levels':'Таны давсан үеүүд','Add photo':'Зураг нэмэх','Change photo':'Зураг солих','Remove photo':'Зураг устгах','Could not use this photo.':'Энэ зургийг ашиглах боломжгүй. JPG эсвэл PNG зураг сонгоно уу.','Set password':'Нууц үг үүсгэх','Change password':'Нууц үг солих','Repeat new password':'Шинэ нууц үгээ давтах','Code from email':'Имэйлээр ирсэн код',
+ 'Saved.':'Хадгаллаа.','Password saved.':'Нууц үг хадгалагдлаа.','Passwords do not match.':'Хоёр нууц үг таарахгүй байна.',
+ 'Password needs at least 8 characters.':'Нууц үг дор хаяж 8 тэмдэгт байна.','Username: 3–16 letters, numbers or _.':'Нэр: 3–16 латин үсэг, тоо эсвэл _.',
+ 'We emailed you a code. Enter it and save again.':'Имэйл рүү чинь код илгээлээ. Кодоо оруулаад дахин хадгална уу.',
+ 'Signed in with Google. Set a password to also log in with your email.':'Google-ээр нэвтэрсэн байна. Нууц үг үүсгэвэл имэйлээрээ ч нэвтэрч болно.',
+ 'That name is taken.':'Энэ нэрийг өөр хүн авсан байна.','Use 3-16 letters, numbers, spaces or _.':'3-16 үсэг, тоо, зай эсвэл _ ашиглана уу.',
+ 'Game expired. Start a new game.':'Тоглоомын хугацаа дууссан. Шинээр эхлүүлнэ үү.','Enter your email first.':'Эхлээд имэйлээ бичнэ үү.',
+ 'If that email has an account, a reset link is on its way.':'Энэ имэйл бүртгэлтэй бол сэргээх линк очно.','Check your email to confirm your account.':'Имэйлээ шалгаж бүртгэлээ баталгаажуулна уу.',
+ 'Invalid login credentials':'Имэйл эсвэл нууц үг буруу байна.','Email not confirmed':'Имэйлээ баталгаажуулаагүй байна.','User already registered':'Энэ имэйл бүртгэлтэй байна.',
+ 'New password should be different from the old password.':'Шинэ нууц үг хуучнаасаа өөр байх ёстой.'};
 let lang='en';try{lang=localStorage.getItem('lang')==='mn'?'mn':'en'}catch{}
 const T=s=>lang==='mn'&&MN[s]||s;
 function translate(){
- for(const el of document.querySelectorAll('h1,h2,small,button:not([data-i]):not(#x):not(#lang),label,.or,#who')){
+ for(const el of document.querySelectorAll('h1,h2,small,button:not([data-i]):not(.x),label,.or')){
   const n=[...el.childNodes].find(c=>c.nodeType===3&&c.textContent.trim());if(!n)continue;
   const s=n.textContent.trim(),en=Object.keys(MN).find(k=>MN[k]===s)||s;n.textContent=T(en);
  }
- $('lang').textContent=lang==='mn'?'English':'Монгол';document.documentElement.lang=lang;
+ for(const l of ['mn','en'])$('lang-'+l).setAttribute('aria-pressed',lang===l);
+ document.documentElement.lang=lang;renderWho();
 }
-let saved=1;try{saved=+localStorage.getItem('level')||1}catch{}
+
+// ===== 3. ТОГЛООМ =====
+// saved = тоглох үе. Зочных browser-т, нэвтэрсэн хүнийх Supabase-д хадгалагдана
+// pass = зочны үеийг баталсан серверийн тасалбар. Бүртгүүлэхэд ахиц нь шилжинэ
+let saved=1,pass=null;try{pass=localStorage.getItem('pass');if(pass)saved=+localStorage.getItem('level')||1}catch{}
+function keep(k,v){try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}
+// Олсон үгсийн өнгө
+const INK=['#ffd45c','#7fe0c3','#ff9ac4','#9cc3ff','#ffb27a','#c9a8ff','#b8e986','#ff8f8f','#8fe3f0','#f3b8ef'];
+function stroke(a,b,color){
+ const l=document.createElementNS('http://www.w3.org/2000/svg','line');
+ for(const [k,v] of [['x1',a%N+.5],['y1',(a/N|0)+.5],['x2',b%N+.5],['y2',(b/N|0)+.5],['stroke',color]])l.setAttribute(k,v);
+ $('ink').append(l);return l;
+}
 async function newGame(){
+ // Зочин 10-р үе хүртэл тоглоно, цааш нь бүртгүүлэх шаардлагатай
  if(!signedIn&&saved>10){$('msg').textContent=T('Log in to play past level 10.');open_('register');return}
- const g=await api('new',{lv:saved});id=g.id;found=0;start=null;won=false;N=g.size;level=g.level;total=g.words.length;
+ const g=await api('new',{lv:saved});id=g.id;found=0;start=null;won=false;N=g.size;level=saved=g.level;if(signedIn&&pass){pass=null;keep('pass',null)}total=g.words.length;
  $('level').textContent=level;$('new').textContent=T('Restart level');
- $('grid').style.gridTemplateColumns=`repeat(${N},1fr)`;$('grid').style.maxWidth=Math.min(560,N*40)+'px';
+ $('grid').style.gridTemplateColumns=`repeat(${N},1fr)`;$('grid').style.setProperty('--n',N);
+ $('ink').setAttribute('viewBox',`0 0 ${N} ${N}`);$('ink').replaceChildren();
  $('grid').replaceChildren(...[...g.grid].map((l,i)=>{const b=document.createElement('button');b.type='button';b.textContent=l;b.dataset.i=i;return b}));
  cells=[...$('grid').children];$('words').replaceChildren(...g.words.map(w=>item(w,w)));
  $('count').textContent='0/'+total;$('msg').textContent='';$('time').textContent='0:00';
  clearInterval(timer);t0=Date.now();timer=setInterval(()=>$('time').textContent=fmt((Date.now()-t0)/1000|0),250);
 }
+// a-аас b хүртэлх шулуун (хөндлөн, босоо, ташуу) нүднүүд
 function line(a,b){
  const r=a/N|0,c=a%N,dr=(b/N|0)-r,dc=b%N-c,n=Math.max(Math.abs(dr),Math.abs(dc));
  if(dr&&dc&&Math.abs(dr)!==Math.abs(dc))return [];
  return Array.from({length:n+1},(_,i)=>(r+Math.sign(dr)*i)*N+c+Math.sign(dc)*i);
 }
-function paint(path){cells.forEach((el,i)=>el.classList.toggle('sel',path.includes(i)))}
+// Сонгож байгаа үсгүүдийг ягаан зураасаар харуулна
+let pen=null;
+function paint(path){
+ cells.forEach((el,i)=>el.classList.toggle('sel',path.includes(i)));
+ if(pen)pen.remove();pen=path.length?stroke(path[0],path[path.length-1],'#ff5fa8'):null;
+}
+// Сонгосон үгийг серверт шалгуулна. Бүх үг олдвол r.time ирж, үе дуусна
 async function finish(end){
  const a=start,path=line(a,end),game=id;start=null;paint([]);
  if(path.length<2)return;
  try{
   const r=await api('guess',{id:game,a,b:end});
   if(!r.word||game!==id)return;
-  path.forEach(i=>cells[i].classList.add('found'));$('w-'+r.word).className='done';
+  const color=INK[(r.found-1)%INK.length],li=$('w-'+r.word);
+  stroke(a,end,color);path.forEach(i=>cells[i].classList.add('found'));li.className='done';li.style.setProperty('--c',color);
   found=Math.max(found,r.found);$('count').textContent=found+'/'+total;
   if(r.time!==undefined){
    clearInterval(timer);$('time').textContent=fmt(r.time);won=true;saved=level+1;
-   try{localStorage.setItem('level',saved)}catch{}
+   keep('level',saved);if(r.pass){pass=r.pass;keep('pass',pass)}
    $('msg').textContent=T('Level')+' '+level+' · '+T('Level complete!');$('new').textContent=T('Next level');await board()
   }
  }catch(e){fail(e)}
 }
+// Хулгана, хуруугаар чирэх болон товшиж сонгох
 const at=e=>{const el=document.elementFromPoint(e.clientX,e.clientY);return el&&el.parentNode===$('grid')?+el.dataset.i:null};
 function tap(i){if(start===null){start=i;paint([i])}else finish(i)}
 let down=null;
@@ -60,85 +104,220 @@ document.onpointermove=e=>{const i=at(e);if(start!==null&&i!==null)paint(line(st
 document.onpointerup=e=>{if(down===null)return;const i=at(e);if(i===null){start=null;paint([])}else if(i!==start)finish(i);else if(down!==i){start=null;paint([])}down=null};
 document.onpointercancel=()=>{down=start=null;paint([])};
 $('grid').onclick=e=>{if(e.detail===0&&e.target.dataset.i)tap(+e.target.dataset.i)};
+// Шилдэг 10 тоглогч
 async function board(){
  const {top}=await api('top');
- $('top').replaceChildren(...top.map(r=>item(r.name+' · '+T('Level')+' '+r.level)));
+ $('top').replaceChildren(...top.map(r=>{
+  const li=item(r.name),s=document.createElement('span');s.textContent=T('Level')+' '+r.level;li.append(s);
+  if(me&&r.name===myName)li.className='mine';return li;
+ }));
 }
-let mode='login',signedIn=false;
+
+// ===== 4. НЭВТРЭХ, БҮРТГҮҮЛЭХ =====
+// mode: login = нэвтрэх, register = бүртгүүлэх, save = мартсан нууц үгээ шинэчлэх
+let mode='login',signedIn=false,me=null,myName='';
 const ok=({data,error})=>{if(error)throw Error(error.message);return data};
-const say=t=>$('amsg').textContent=t;
+const say=t=>$('amsg').textContent=T(t);
 function setMode(m){
  mode=m;say('');
  const title={login:'Log in',register:'Create account',save:'New password'}[m];
  $('atitle').textContent=title;$('go').textContent=m==='save'?'Save password':title;
- $('fname').hidden=m!=='register';$('femail').hidden=m==='save';
+ $('fname').hidden=m!=='register';$('m-pass').hidden=m==='login';$('femail').hidden=m==='save';
  for(const s of ['#google','.or','.links'])$('account').querySelector(s).hidden=m==='save';
  $('forgot').hidden=m!=='login';$('swap').textContent=m==='login'?'Create account':'I have an account';translate();
  $('pass').autocomplete=m==='login'?'current-password':'new-password';
 }
-function open_(m){setMode(m);if(!$('auth').open)$('auth').showModal()}
+// Цонх нээх бүрт нууц үг далдлагдсан байна
+function hidePass(){for(const id of ['pass','pw0','pw1','pw2'])eye(id,false)}
+function open_(m){setMode(m);hidePass();if(!$('auth').open)$('auth').showModal()}
+// Зурагтай бол зураг, зураггүй бол нэрийн эхний үсэг
+let photo=null;
+function avatar(el){
+ if(photo){const i=new Image();i.src=photo;i.alt='';el.replaceChildren(i)}
+ else el.textContent=me?([...myName][0]||'?').toUpperCase():T('Guest')[0];
+ el.classList.toggle('guest',!me);
+}
+// Дээд талд нэвтэрсэн эсэхийг харуулна. Зураг, нэр дээр дарахад Profile нээгдэнэ
+function renderWho(){
+ $('myname').textContent=me?myName:T('Guest');
+ avatar($('badge'));avatar($('bigpic'));
+}
 function show(user){
- setTimeout(translate);
- signedIn=!!user;$('open').hidden=signedIn;$('out').hidden=!signedIn;$('me').hidden=!signedIn;
- $('who').textContent=!user?'Playing as guest':'Playing as '+(user.app_metadata.provider==='email'?user.user_metadata.name:'player_'+user.id.replace(/-/g,'').slice(0,8));
+ if(user?.id!==me?.id)photo=null,myName=user?(user.user_metadata.name||user.email||'').split('@')[0].slice(0,16):'';
+ me=user||null;signedIn=!!user;
+ $('open').hidden=signedIn;
+ if(signedIn&&mode!=='save'&&$('auth').open)$('auth').close();
+ renderWho();
 }
 $('open').onclick=()=>open_('login');
 $('x').onclick=()=>$('auth').close();
 $('swap').onclick=()=>setMode(mode==='login'?'register':'login');
+// redirectTo хаяг Supabase > Authentication > URL Configuration > Redirect URLs дотор заавал байх ёстой
 $('google').onclick=async()=>{try{ok(await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin}}))}catch(x){say(x.message)}};
 $('forgot').onclick=async()=>{
  const email=$('email').value.trim();if(!email){say('Enter your email first.');return}
  try{ok(await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin}));say('If that email has an account, a reset link is on its way.')}catch(x){say(x.message)}
 };
-$('out').onclick=async()=>{try{ok(await db.auth.signOut());signedIn=false;saved=1;try{localStorage.removeItem('level')}catch{}await newGame()}catch(x){fail(x)}};
+$('out').onclick=async()=>{try{ok(await db.auth.signOut());$('prof').close();signedIn=false;saved=1;pass=null;keep('level',null);keep('pass',null);await newGame();await board()}catch(x){fail(x)}};
+
+// Нууц үгийн шаардлага. Алдаагүй бол '' буцаана
+function weak(p){
+ if(p.length<8)return 'Password needs at least 8 characters.';
+ if(!/\p{L}/u.test(p)||!/\d/.test(p))return 'Use both letters and numbers.';
+ if(new Set(p.toLowerCase()).size<5||/^(password|qwerty|abc123|12345678|admin|mongol)/i.test(p))return 'This password is too easy to guess.';
+ return '';
+}
+const score=p=>!p?0:weak(p)?1:Math.min(4,2+(p.length>=12)+(/[^\p{L}\d]/u.test(p)||/\p{Lu}/u.test(p)&&/\p{Ll}/u.test(p)));
+// Нүдний icon: далд үед зураастай (хаалттай), харагдаж байгаа үед нээлттэй нүд
+function eye(id,open){
+ const f=$(id),b=f.nextSibling,NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg');
+ svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');
+ for(const d of ['M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z','M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',...(open?[]:['M4 4l16 16'])]){
+  const p=document.createElementNS(NS,'path');p.setAttribute('d',d);svg.append(p);
+ }
+ f.type=open?'text':'password';b.replaceChildren(svg);b.title=T(open?'Hide':'Show');b.setAttribute('aria-label',b.title);
+}
+// Нууц үгийн талбар бүрт нүдний товч, шинэ нууц үгэнд хүчийг нь харуулах зураас нэмнэ
+for(const id of ['pass','pw0','pw1','pw2']){
+ const f=$(id),w=document.createElement('span'),b=document.createElement('button');
+ w.className='eye';b.type='button';f.replaceWith(w);w.append(f,b);eye(id,false);
+ b.onclick=()=>eye(id,f.type==='password');
+ if(id==='pass'||id==='pw1'){
+  const m=document.createElement('span'),i=document.createElement('i');m.className='meter';m.style.display='block';m.id='m-'+id;m.append(i);w.after(m);
+  f.oninput=()=>i.dataset.s=score(f.value);
+ }
+}
 $('account').onsubmit=async e=>{
  e.preventDefault();
  const email=$('email').value.trim(),password=$('pass').value,name=$('name').value.trim();
  try{
   if(mode==='register'&&!/^\w{3,16}$/.test(name))throw Error('Username: 3–16 letters, numbers or _.');
-  if(password.length<8)throw Error('Password needs at least 8 characters.');
+  if(mode!=='login'&&weak(password))throw Error(weak(password));
   if(mode==='save'){ok(await db.auth.updateUser({password}))}
   else if(mode==='register'){
    const r=ok(await db.auth.signUp({email,password,options:{data:{name},emailRedirectTo:location.origin}}));
    if(!r.session){say('Check your email to confirm your account.');return}
   }else ok(await db.auth.signInWithPassword({email,password}));
-  $('pass').value='';$('auth').close();
-  if(mode!=='save'){signedIn=true;await newGame()}
+  $('pass').value='';$('auth').close();mode='login';
+  if(mode!=='save'){signedIn=true;await newGame();await board()}
  }catch(x){say(x.message)}
 };
-$('lang').onclick=()=>{lang=lang==='mn'?'en':'mn';try{localStorage.setItem('lang',lang)}catch{}translate();newGame().then(board).catch(fail)};
+// Туг дарахад хэл солигдож, тухайн хэлний үгтэй тоглоом шинээр эхэлнэ
+for(const l of ['mn','en'])$('lang-'+l).onclick=()=>{if(lang===l)return;lang=l;keep('lang',l);translate();newGame().then(board).catch(fail)};
 translate();
-$('new').onclick=()=>newGame().catch(fail);
-db.auth.onAuthStateChange((event,session)=>{show(session?.user);if(event==='PASSWORD_RECOVERY')open_('save')});
-db.auth.getSession().then(({data})=>{signedIn=!!data?.session;return newGame()}).then(board).catch(fail);
 
-async function askName(user){
- if(!user||user.app_metadata.provider==='email')return;
+// ===== 5. ХУУДАС НЭЭГДЭХЭД =====
+$('new').onclick=()=>newGame().catch(fail);
+// Нэвтрэх, гарах бүрт энэ ажиллана. Энэ дотор Supabase-ийг шууд дуудвал гацдаг тул setTimeout ашиглав
+db.auth.onAuthStateChange((event,session)=>{
+ show(session?.user);
+ if(event==='PASSWORD_RECOVERY')open_('save');
+ setTimeout(()=>loadName(session?.user));
+});
+db.auth.getSession().then(({data})=>{signedIn=!!data?.session;return newGame()}).then(board).catch(fail).then(()=>{
+ // Google нэвтрэлт амжилтгүй болж буцаж ирвэл шалтгааныг нь харуулна
+ if(loginError&&!signedIn){open_('login');say(loginError);history.replaceState(null,'',location.pathname)}
+});
+
+// ===== 6. ТОГЛОГЧИЙН НЭР =====
+// Нэрийг profiles хүснэгтээс авна. Түр нэртэй (player_...) хүнээс жинхэнэ нэрийг нь нэг удаа асууна
+let asked=null;
+async function loadName(user){
+ if(!user)return;
  try{
-  const name=await rpc('my_name');if(!name)return;
-  if(!name.startsWith('player_')){$('who').textContent=name;return}
+  const name=await rpc('my_name');if(!name||me?.id!==user.id)return;
+  myName=name;renderWho();
+  // 7-р SQL ажиллаагүй бол зураггүйгээр үргэлжилнэ
+  const p=await rpc('my_avatar').catch(()=>null);if(me?.id!==user.id)return;photo=p;renderWho();
+  let done=false;try{done=localStorage.getItem('named')===user.id}catch{}
+  if(!name.startsWith('player_')||done||asked===user.id||$('auth').open)return;
+  asked=user.id;
   const g=(user.user_metadata.name||'').replace(/[^A-Za-z0-9_А-Яа-яЁёӨөҮү ]/g,'').slice(0,16).trim();
-  $('nname').value=g.length>=3?g:name;if(!$('nick').open)$('nick').showModal();
+  $('nname').value=g.length>=3?g:name;$('nmsg').textContent='';if(!$('nick').open)$('nick').showModal();
  }catch(e){fail(e)}
+}
+async function saveName(value){
+ myName=await rpc('set_name',{n:value});renderWho();
+ try{localStorage.setItem('named',me.id)}catch{}
+ await board();
 }
 $('nform').onsubmit=async e=>{
  e.preventDefault();
- try{$('who').textContent=await rpc('set_name',{n:$('nname').value});$('nick').close();await board()}catch(x){$('nmsg').textContent=x.message}
+ try{await saveName($('nname').value);$('nick').close()}catch(x){$('nmsg').textContent=T(x.message)}
 };
-db.auth.onAuthStateChange((event,session)=>{setTimeout(()=>askName(session?.user),100)});
 
-$('me').onclick=async()=>{
+// ===== 7. PROFILE ЦОНХ =====
+// Google-ээр бүртгүүлсэн хүнд нууц үг байхгүй тул "солих" биш "үүсгэх" гэж харуулна
+const hasPass=()=>me.app_metadata.provider==='email'||!!me.user_metadata.has_password;
+function passTitle(){$('fold').hidden=!hasPass();$('pwtitle').textContent=$('pwopen').textContent=T(hasPass()?'Change password':'Set password');$('pwhint').hidden=hasPass()}
+// Давсан үе = ✓ + шилдэг хугацаа, одоогийн үе = ▶. Энэ хувилбараас өмнө давсан үед хугацаа байхгүй
+function levels(p){
+ const now=p.level,times=p.times||{};
+ $('pcount').textContent=now-1;
+ $('plevels').replaceChildren(...Array.from({length:now},(_,i)=>{
+  const n=i+1,li=document.createElement('li'),b=document.createElement('b'),t=document.createElement('span');
+  b.textContent=n;t.textContent=n===now?'▶':times[n]===undefined?'✓':'✓ '+fmt(times[n]);
+  li.className=n===now?'now':'';li.append(b,t);return li;
+ }));
+}
+// Товч дарахад хэсгийг нээж, хаана
+function toggle(btn,box,on=$(box).hidden){$(box).hidden=!on;$(btn).setAttribute('aria-expanded',on)}
+function photoMenu(){$('addpic').textContent=T(photo?'Change photo':'Add photo');$('delpic').hidden=!photo}
+$('pic').onclick=()=>{toggle('pic','pmenu');if($('pmenu').hidden)toggle('pwopen','pwform',false)};
+$('pwopen').onclick=()=>{toggle('pwopen','pwform');if(!$('pwform').hidden)$(hasPass()?'pw0':'pw1').focus()};
+$('lvopen').onclick=()=>{toggle('lvopen','plevels');$('plevels').scrollTop=$('plevels').scrollHeight};
+$('addpic').onclick=()=>$('file').click();
+async function savePhoto(img){
+ $('picmsg').textContent='';
+ try{await rpc('set_avatar',{img});photo=img;renderWho();photoMenu();$('picmsg').textContent=T('Saved.')}catch(x){$('picmsg').textContent=T(x.message)}
+}
+$('delpic').onclick=()=>savePhoto(null);
+// Сонгосон зургийн голыг 256x256 болгож тайраад хадгална
+$('file').onchange=async()=>{
+ const f=$('file').files[0];$('file').value='';if(!f)return;
+ let img;
  try{
-  const p=await rpc('my_profile'),{data}=await db.auth.getUser(),mn=lang==='mn';
-  $('pname').value=p.name;$('pmsg').textContent='';
-  $('pinfo').textContent=(mn?'Имэйл: ':'Email: ')+data.user.email+'\n'+(mn?'Одоогийн үе: ':'Current level: ')+p.level+'\n'+(mn?'Байр: ':'Rank: ')+(p.rank??'–');
-  $('ptitle').textContent=mn?'Миний мэдээлэл':'Profile';$('pclose').textContent=mn?'Хаах':'Close';
-  $('pform').querySelector('button').textContent=mn?'Нэр хадгалах':'Save name';
-  $('prof').showModal();
+  const b=await createImageBitmap(f),n=Math.min(b.width,b.height),c=document.createElement('canvas'),x=c.getContext('2d');
+  c.width=c.height=256;x.fillStyle='#fff';x.fillRect(0,0,256,256);
+  x.drawImage(b,(b.width-n)/2,(b.height-n)/2,n,n,0,0,256,256);img=c.toDataURL('image/jpeg',.85);
+ }catch{$('picmsg').textContent=T('Could not use this photo.');return}
+ await savePhoto(img);
+};
+$('me').onclick=async()=>{
+ if(!me)return open_('login');
+ try{
+  const p=await rpc('my_profile');
+  if(!p)throw Error('Profile not found.');
+  $('pname').value=p.name;$('pw0').value=$('pw1').value=$('pw2').value=$('pcode').value='';$('fcode').hidden=true;
+  $('pmsg').textContent=$('pwmsg').textContent=$('picmsg').textContent='';
+  toggle('pic','pmenu',false);toggle('pwopen','pwform',false);toggle('lvopen','plevels',false);photoMenu();hidePass();
+  $('pemail').textContent=me.email;$('plv').textContent=p.level;$('prank').textContent=p.rank??'–';
+  passTitle();$('prof').showModal();levels(p);
  }catch(e){fail(e)}
 };
 $('pclose').onclick=()=>$('prof').close();
 $('pform').onsubmit=async e=>{
  e.preventDefault();
- try{$('who').textContent=await rpc('set_name',{n:$('pname').value});$('pmsg').textContent=lang==='mn'?'Хадгаллаа.':'Saved.';await board()}catch(x){$('pmsg').textContent=x.message}
+ try{await saveName($('pname').value);$('pmsg').textContent=T('Saved.')}catch(x){$('pmsg').textContent=T(x.message)}
+};
+$('pwform').onsubmit=async e=>{
+ e.preventDefault();
+ const password=$('pw1').value,out=t=>$('pwmsg').textContent=T(t);
+ if(weak(password))return out(weak(password));
+ if(password!==$('pw2').value)return out('Passwords do not match.');
+ const change={password,data:{has_password:true}},code=$('pcode').value.trim();
+ if(code)change.nonce=code;
+ try{
+  // Нээлттэй орхисон компьютерээс өөр хүн солихоос хамгаалж одоогийн нууц үгийг шалгана
+  if(hasPass()&&!code){
+   const r=await db.auth.signInWithPassword({email:me.email,password:$('pw0').value||'-'});
+   if(r.error)return out(r.error.code==='invalid_credentials'?'Current password is wrong.':r.error.message);
+  }
+  const {data,error}=await db.auth.updateUser(change);
+  // Удаан нэвтэрсэн байсан бол Supabase имэйлээр код шаардаж болно
+  if(error?.code==='reauthentication_needed'){ok(await db.auth.reauthenticate());$('fcode').hidden=false;return out('We emailed you a code. Enter it and save again.')}
+  if(error)throw error;
+  await db.auth.signOut({scope:'others'}); // бусад төхөөрөмж дээрээс гаргана
+  me=data.user;$('pw0').value=$('pw1').value=$('pw2').value=$('pcode').value='';$('fcode').hidden=true;passTitle();out('Password saved.');
+ }catch(x){out(x.message)}
 };

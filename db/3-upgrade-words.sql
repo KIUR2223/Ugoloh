@@ -1,3 +1,4 @@
+-- 3. Монгол, англи үгийн сан. Шинэ үг нэмэх бол insert мөрийн загвараар ТОМ үсгээр, 3-15 үсэгтэй нэмнэ.
 create table if not exists public.words(lang text not null check(lang in ('en','mn')), word text not null check(word=upper(word) and word !~ '\s' and length(word) between 3 and 15), primary key(lang,word));
 alter table public.words enable row level security;
 revoke all on public.words from anon, authenticated;

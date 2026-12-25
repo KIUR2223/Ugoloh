@@ -1,3 +1,4 @@
+-- 4. Тоглогчийн нэр солих.
 alter table public.profiles drop constraint if exists profiles_name_check;
 alter table public.profiles add constraint profiles_name_check check(name ~ '^[A-Za-z0-9_А-Яа-яЁёӨөҮү ]{3,16}$');
 create or replace function public.my_name() returns text language sql security definer set search_path='' as $$

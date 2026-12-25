@@ -1,0 +1,13 @@
+{
+  "name": "word-search",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "preview": "npm run build && node scripts/serve.mjs dist"
+  },
+  "devDependencies": { "esbuild": "0.28.2" }
+}

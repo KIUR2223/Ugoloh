@@ -1,0 +1,4 @@
+# Netlify GitHub-тай холбогдсон бол автоматаар build хийж, зөвхөн dist/ хавтсыг нийтэлнэ
+[build]
+  command = "npm run build"
+  publish = "dist"

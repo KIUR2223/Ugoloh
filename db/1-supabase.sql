@@ -1,3 +1,4 @@
+-- 1. Анхны хүснэгт, функцүүд. ЗӨВХӨН шинэ Supabase project дээр НЭГ удаа ажиллуулна.
 create table public.profiles(id uuid primary key references auth.users on delete cascade, name text not null check(name ~ '^\w{3,16}$'), best int);
 create unique index on public.profiles(lower(name));
 create table public.games(id uuid primary key default gen_random_uuid(), uid uuid, words text[], grid text, got text[] default '{}', started timestamptz default now());
