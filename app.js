@@ -19,17 +19,17 @@ const item=text=>{const li=document.createElement('li');li.textContent=text;retu
 
 // ===== 2. ХЭЛ (англи / монгол) =====
 // Шинэ орчуулга нэмэхдээ 'English':'Монгол' хэлбэрээр энд бичнэ. Монгол утга нь давхцах ёсгүй
-const MN={'Tap a found word to hear it.':'Олсон үгээ дарж дуудлагыг нь сонсоорой.','Word Search':'Үг хайх','Level':'Үе','Time':'Хугацаа','Found':'Олсон','Leaderboard':'Шилдэг тоглогчид','New game':'Шинэ тоглоом','Restart level':'Үеийг дахин эхлэх','Next level':'Дараагийн үе','Log in':'Нэвтрэх','Log out':'Гарах','Create account':'Бүртгүүлэх','I have an account':'Бүртгэлтэй юу? Нэвтрэх','Forgot password?':'Нууц үг мартсан?','Continue with Google':'Google-ээр нэвтрэх','or use email':'эсвэл имэйлээр','Username':'Хэрэглэгчийн нэр','Email':'Имэйл','Password':'Нууц үг','New password':'Шинэ нууц үг','Save password':'Нууц үг хадгалах','Guest':'Зочин','Rank':'Байр','Current password':'Одоогийн нууц үг','Current password is wrong.':'Одоогийн нууц үг буруу байна.','Show':'Харах','Hide':'Нуух','Use both letters and numbers.':'Үсэг, тоо хоёуланг нь оруулна уу.','This password is too easy to guess.':'Энэ нууц үгийг таахад хэт амархан байна.','Too many requests. Wait a minute.':'Хэт олон оролдлоо. Нэг минут хүлээнэ үү.','Too fast. Try again.':'Хэт хурдан байна. Дахин оролдоно уу.','Level complete!':'Үе дууслаа!','Log in to play past level 10.':'10-р үеэс цааш тоглохын тулд нэвтэрнэ үү.',
+const MN={'Tap a found word to hear it.':'Олсон үгээ дарвал дуудлага нь сонсогдоно.','Word Search':'Үг хайх','Level':'Үе','Time':'Хугацаа','Found':'Олсон','Leaderboard':'Шилдэг тоглогчид','New game':'Шинэ тоглоом','Restart level':'Үеийг дахин эхлэх','Next level':'Дараагийн үе','Log in':'Нэвтрэх','Log out':'Гарах','Create account':'Бүртгүүлэх','I have an account':'Бүртгэлтэй бол нэвтрэх','Forgot password?':'Нууц үгээ мартсан','Continue with Google':'Google-ээр нэвтрэх','or use email':'эсвэл имэйлээр','Username':'Хэрэглэгчийн нэр','Email':'Имэйл','Password':'Нууц үг','New password':'Шинэ нууц үг','Save password':'Нууц үг хадгалах','Guest':'Зочин','Rank':'Байр','Current password':'Одоогийн нууц үг','Current password is wrong.':'Одоогийн нууц үг буруу байна.','Show':'Харах','Hide':'Нуух','Use both letters and numbers.':'Үсэг, тоо хоёулаа орсон байх ёстой.','This password is too easy to guess.':'Амархан таагдах нууц үг байна. Өөрийг сонгоорой.','Too many requests. Wait a minute.':'Хэт олон удаа оролдлоо. Нэг минут хүлээгээрэй.','Too fast. Try again.':'Хэтэрхий хурдан байна. Дахиад үзээрэй.','Now':'Одоо','Log in to play past level 10.':'10-р үеэс цааш нэвтэрч тоглоно.',
  'Profile':'Миний мэдээлэл','Player name':'Тоглогчийн нэр','Save':'Хадгалах',
- 'Your passed levels':'Таны давсан үеүүд','Add photo':'Зураг нэмэх','Change photo':'Зураг солих','Remove photo':'Зураг устгах','Could not use this photo.':'Энэ зургийг ашиглах боломжгүй. JPG эсвэл PNG зураг сонгоно уу.','Set password':'Нууц үг үүсгэх','Change password':'Нууц үг солих','Repeat new password':'Шинэ нууц үгээ давтах','Code from email':'Имэйлээр ирсэн код',
+ 'Levels passed':'Давсан үе','Add photo':'Зураг нэмэх','Change photo':'Зураг солих','Remove photo':'Зураг устгах','Could not use this photo.':'Энэ зураг болохгүй байна. JPG эсвэл PNG зураг сонгоорой.','Set password':'Нууц үг үүсгэх','Change password':'Нууц үг солих','Repeat new password':'Шинэ нууц үгээ давтах','Code from email':'Имэйлээр ирсэн код',
  'Saved.':'Хадгаллаа.','Password saved.':'Нууц үг хадгалагдлаа.','Passwords do not match.':'Хоёр нууц үг таарахгүй байна.',
- 'Password needs at least 8 characters.':'Нууц үг дор хаяж 8 тэмдэгт байна.','Username: 3–16 letters, numbers or _.':'Нэр: 3–16 латин үсэг, тоо эсвэл _.',
- 'We emailed you a code. Enter it and save again.':'Имэйл рүү чинь код илгээлээ. Кодоо оруулаад дахин хадгална уу.',
- 'Signed in with Google. Set a password to also log in with your email.':'Google-ээр нэвтэрсэн байна. Нууц үг үүсгэвэл имэйлээрээ ч нэвтэрч болно.',
- 'That name is taken.':'Энэ нэрийг өөр хүн авсан байна.','Use 3-16 letters, numbers, spaces or _.':'3-16 үсэг, тоо, зай эсвэл _ ашиглана уу.',
- 'Game expired. Start a new game.':'Тоглоомын хугацаа дууссан. Шинээр эхлүүлнэ үү.','Enter your email first.':'Эхлээд имэйлээ бичнэ үү.',
- 'If that email has an account, a reset link is on its way.':'Энэ имэйл бүртгэлтэй бол сэргээх линк очно.','Check your email to confirm your account.':'Имэйлээ шалгаж бүртгэлээ баталгаажуулна уу.',
- 'Invalid login credentials':'Имэйл эсвэл нууц үг буруу байна.','Email not confirmed':'Имэйлээ баталгаажуулаагүй байна.','User already registered':'Энэ имэйл бүртгэлтэй байна.',
+ 'Password needs at least 8 characters.':'Нууц үг 8-аас доошгүй тэмдэгттэй байна.','Username: 3–16 letters, numbers or _.':'Нэр 3-16 тэмдэгт байна. Латин үсэг, тоо, _ болно.',
+ 'We emailed you a code. Enter it and save again.':'Имэйл рүү код явууллаа. Кодоо оруулаад дахиад хадгалаарай.',
+ 'Signed in with Google. Set a password to also log in with your email.':'Google-ээр нэвтэрсэн байна. Нууц үг үүсгэчихвэл имэйлээрээ бас нэвтэрнэ.',
+ 'That name is taken.':'Ийм нэртэй тоглогч байна. Өөр нэр сонгоорой.','Use 3-16 letters, numbers, spaces or _.':'Нэр 3-16 тэмдэгт байна. Үсэг, тоо, зай, _ болно.',
+ 'Game expired. Start a new game.':'Тоглоомын хугацаа дууссан. Шинээр эхлээрэй.','Enter your email first.':'Эхлээд имэйлээ бичээрэй.',
+ 'If that email has an account, a reset link is on its way.':'Энэ имэйл бүртгэлтэй бол нууц үг сэргээх линк очно.','Check your email to confirm your account.':'Имэйл рүү линк явууллаа. Дарж бүртгэлээ баталгаажуулаарай.',
+ 'Invalid login credentials':'Имэйл эсвэл нууц үг буруу байна.','Email not confirmed':'Имэйлээ баталгаажуулаагүй байна.','User already registered':'Энэ имэйлээр бүртгүүлчихсэн байна.',
  'New password should be different from the old password.':'Шинэ нууц үг хуучнаасаа өөр байх ёстой.'};
 let lang='en';try{lang=localStorage.getItem('lang')==='mn'?'mn':'en'}catch{}
 const T=s=>lang==='mn'&&MN[s]||s;
@@ -58,7 +58,7 @@ async function newGame(){
  // Зочин 10-р үе хүртэл тоглоно, цааш нь бүртгүүлэх шаардлагатай
  if(!signedIn&&saved>10){$('msg').textContent=T('Log in to play past level 10.');open_('register');return}
  const g=await api('new',{lv:saved});id=g.id;found=0;start=null;won=false;N=g.size;level=saved=g.level;if(signedIn&&pass){pass=null;keep('pass',null)}total=g.words.length;
- $('level').textContent=level;$('new').textContent=T('Restart level');
+ $('level').textContent=level;$('new').textContent=T('Restart level');$('new').className='quiet';
  $('grid').style.gridTemplateColumns=`repeat(${N},1fr)`;$('grid').style.setProperty('--n',N);
  $('ink').setAttribute('viewBox',`0 0 ${N} ${N}`);$('ink').replaceChildren();
  $('grid').replaceChildren(...[...g.grid].map((l,i)=>{const b=document.createElement('button');b.type='button';b.textContent=l;b.dataset.i=i;return b}));
@@ -114,7 +114,7 @@ async function finish(end){
   if(r.time!==undefined){
    clearInterval(timer);$('time').textContent=fmt(r.time);won=true;saved=level+1;
    keep('level',saved);if(r.pass){pass=r.pass;keep('pass',pass)}
-   $('msg').textContent=T('Level')+' '+level+' · '+T('Level complete!');$('new').textContent=T('Next level');await board()
+   $('msg').textContent=lang==='mn'?level+'-р үе дууслаа!':'Level '+level+' done!';$('new').textContent=T('Next level');$('new').className='main';await board()
   }
  }catch(e){fail(e)}
 }
@@ -273,13 +273,13 @@ $('nform').onsubmit=async e=>{
 // Google-ээр бүртгүүлсэн хүнд нууц үг байхгүй тул "солих" биш "үүсгэх" гэж харуулна
 const hasPass=()=>me.app_metadata.provider==='email'||!!me.user_metadata.has_password;
 function passTitle(){$('fold').hidden=!hasPass();$('pwtitle').textContent=$('pwopen').textContent=T(hasPass()?'Change password':'Set password');$('pwhint').hidden=hasPass()}
-// Давсан үе = ✓ + шилдэг хугацаа, одоогийн үе = ▶. Энэ хувилбараас өмнө давсан үед хугацаа байхгүй
+// Давсан үе = шилдэг хугацаа, одоогийн үе = Одоо. Энэ хувилбараас өмнө давсан үед хугацаа байхгүй тул ✓
 function levels(p){
  const now=p.level,times=p.times||{};
  $('pcount').textContent=now-1;
  $('plevels').replaceChildren(...Array.from({length:now},(_,i)=>{
   const n=i+1,li=document.createElement('li'),b=document.createElement('b'),t=document.createElement('span');
-  b.textContent=n;t.textContent=n===now?'▶':times[n]===undefined?'✓':'✓ '+fmt(times[n]);
+  b.textContent=n;t.textContent=n===now?T('Now'):times[n]===undefined?'✓':fmt(times[n]);
   li.className=n===now?'now':'';li.append(b,t);return li;
  }));
 }
@@ -344,3 +344,25 @@ $('pwform').onsubmit=async e=>{
   me=data.user;$('pw0').value=$('pw1').value=$('pw2').value=$('pcode').value='';$('fcode').hidden=true;passTitle();out('Password saved.');
  }catch(x){out(x.message)}
 };
+
+// ===== 8. ПОСТЕР ДЭЭР ОРОХ ЦАС =====
+// Зураг дээр тавьсан canvas. Постер дэлгэцэд харагдаж байх үед л хөдөлнө. Цас хэрэггүй болбол энэ хэсэг, #snow хоёрыг устгана
+const snow=$('snow');
+if(snow){
+ const x=snow.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ let w=0,h=0,flakes=[],raf=0,last=0;
+ // z = ойр, хол. Ойрын цас том, хурдан
+ const flake=()=>{const z=Math.random();return{x:Math.random()*w,y:Math.random()*h,r:1.2+z*z*3,v:18+z*34,a:.55+z*.45,p:Math.random()*6.3,s:.5+Math.random()}};
+ function draw(){x.clearRect(0,0,w,h);x.fillStyle='#fff';for(const f of flakes){x.globalAlpha=f.a;x.beginPath();x.arc(f.x+Math.sin(f.p)*8,f.y,f.r,0,6.3);x.fill()}}
+ function step(t){
+  const d=Math.min(.05,(t-last)/1000);last=t;
+  for(const f of flakes){f.y+=f.v*d;f.p+=f.s*d;if(f.y>h+6){f.y=-6;f.x=Math.random()*w}}
+  draw();raf=requestAnimationFrame(step);
+ }
+ new ResizeObserver(()=>{
+  const k=Math.min(2,devicePixelRatio||1);w=snow.clientWidth;h=snow.clientHeight;
+  snow.width=w*k;snow.height=h*k;x.setTransform(k,0,0,k,0,0);
+  flakes=Array.from({length:Math.min(110,w*h/1700|0)},flake);draw();
+ }).observe(snow);
+ if(!still)new IntersectionObserver(([e])=>{cancelAnimationFrame(raf);if(e.isIntersecting){last=performance.now();raf=requestAnimationFrame(step)}}).observe(snow);
+}
