@@ -41,4 +41,4 @@ npm start
 ## Хамгаалалтын дүрэм
 - `service_role` / secret түлхүүрийг кодод хэзээ ч бүү тавь.
 - Browser-ийн кодыг хэн ч харж чадна. Тиймээс оноо, үе, эрхийг зөвхөн Supabase дотор (`db/8-security.sql`) шалгана.
-- `app.js`, `style.css` өөрчилбөл `index.html` доторх `?v=9` тоог нэмнэ.
+- `app.js`, `style.css` өөрчилбөл `index.html`, `privacy.html` доторх `?v=` тоог нэмнэ.

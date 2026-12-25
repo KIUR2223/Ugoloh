@@ -29,7 +29,6 @@ h1{font-size:1.6rem;font-weight:900;color:var(--sun)}
 #myname{max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #open{padding:0 20px;border:2px solid var(--sun);color:var(--sun);transition:background .15s,color .15s}#open:hover{background:var(--sun);color:var(--ink)}
 .av{display:grid;place-items:center;flex:none;overflow:hidden;width:34px;height:34px;border-radius:50%;background:var(--sun);color:var(--ink);font-weight:900}.av img{width:100%;height:100%;object-fit:cover}
-.av.guest{background:var(--line);color:var(--soft)}
 
 /* Тоглоом */
 main{max-width:1000px;margin:auto;padding:8px 16px 32px;display:grid;grid-template-columns:minmax(0,600px) minmax(240px,1fr);gap:28px;align-items:start}
@@ -63,13 +62,15 @@ html[lang=en] [data-l=mn],html[lang=mn] [data-l=en]{display:none}
 #about summary{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:600px;padding:14px 4px;border-bottom:1px solid var(--raise);cursor:pointer;list-style:none}#about summary::-webkit-details-marker{display:none}
 #about summary:hover h2{color:var(--sun)}#about summary::after{content:'+';color:var(--soft);font-size:1.5rem;line-height:1}#about details[open] summary::after{content:'–'}
 #about details p{max-width:600px;margin:6px 4px 0}#about h3{margin:20px 4px 0;font-size:1rem;font-weight:800}
-.doc .flags{width:max-content;margin-left:auto}.doc h2{margin-top:24px}.doc p{margin:8px 0}
+.bar{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;padding:12px 0;background:var(--bg)}
+.doc .back{display:inline-flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none}.back svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.doc h2{margin-top:24px}.doc p{margin:8px 0}
 .ad{max-width:728px;min-height:90px;margin:0 auto 24px;display:grid;place-items:center;border-radius:10px;background:#1d1747;color:#8d83c4;font-size:.85rem}
 .ad{position:relative}/* Постер дээр орох цас (app.js, 8-р хэсэг) */
 #snow{position:absolute;inset:0;width:100%;height:100%;border-radius:10px;pointer-events:none}
 .ad:has(picture){width:calc(100% - 32px);background:none}.ad picture,.ad img{width:100%}.ad img{display:block;height:auto;border-radius:10px}
 .hire{max-width:728px;width:calc(100% - 32px);margin:-8px auto 24px;padding:0 4px;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px}.hire p{margin:0}.hire b,.hire span{display:block}.hire span{margin-top:2px;color:var(--soft);font-size:.92rem}.hire a{color:var(--sun);font-weight:700;text-underline-offset:3px;overflow-wrap:anywhere}
-footer{text-align:center;padding:16px}footer a,.doc a{color:var(--soft)}.doc{display:block;max-width:680px;padding:24px 16px}
+footer{text-align:center;padding:16px}footer a,.doc a{color:var(--soft)}.doc{display:block;max-width:680px;padding:12px 16px 32px}
 
 /* Цонхнууд */
 dialog{width:min(400px,94vw);max-height:92vh;overflow:auto;padding:26px;border:0;border-radius:10px;background:var(--panel);color:var(--text)}dialog::backdrop{background:#0c0824cc}
@@ -99,5 +100,5 @@ dialog{width:min(400px,94vw);max-height:92vh;overflow:auto;padding:26px;border:0
 #plevels b{font-size:1.1rem;color:var(--sun)}#plevels li.now{background:none;outline:2px solid var(--sun);outline-offset:-2px}
 #out{align-self:center;color:var(--soft)}#out:hover{color:#ff9a9a}
 @media(max-width:760px){main{grid-template-columns:minmax(0,1fr);gap:20px}#board-box{padding:10px}#ink{inset:10px;width:calc(100% - 20px);height:calc(100% - 20px)}}
-@media(max-width:460px){header{padding:12px;gap:8px}h1{font-size:1.25rem}.tools{gap:6px;margin-left:auto}.flags svg{width:24px;height:16px}#me{padding-right:10px}#me .guest{display:none}#me:has(.guest){padding-left:10px}#myname{max-width:76px}#open{padding:0 12px}}
+@media(max-width:460px){header{padding:12px;gap:8px}h1{font-size:1.25rem}.tools{gap:6px;margin-left:auto}.flags svg{width:24px;height:16px}#me{padding-right:10px}#myname{max-width:76px}#open{padding:0 12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

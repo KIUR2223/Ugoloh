@@ -19,7 +19,7 @@ const item=text=>{const li=document.createElement('li');li.textContent=text;retu
 
 // ===== 2. ХЭЛ (англи / монгол) =====
 // Шинэ орчуулга нэмэхдээ 'English':'Монгол' хэлбэрээр энд бичнэ. Монгол утга нь давхцах ёсгүй
-const MN={'Tap a found word to hear it.':'Олсон үгээ дарвал дуудлага нь сонсогдоно.','Word Search':'Үг хайх','Level':'Үе','Time':'Хугацаа','Found':'Олсон','Leaderboard':'Шилдэг тоглогчид','New game':'Шинэ тоглоом','Restart level':'Үеийг дахин эхлэх','Next level':'Дараагийн үе','Log in':'Нэвтрэх','Log out':'Гарах','Create account':'Бүртгүүлэх','I have an account':'Бүртгэлтэй бол нэвтрэх','Forgot password?':'Нууц үгээ мартсан','Continue with Google':'Google-ээр нэвтрэх','or use email':'эсвэл имэйлээр','Username':'Хэрэглэгчийн нэр','Email':'Имэйл','Password':'Нууц үг','New password':'Шинэ нууц үг','Save password':'Нууц үг хадгалах','Guest':'Зочин','Rank':'Байр','Current password':'Одоогийн нууц үг','Current password is wrong.':'Одоогийн нууц үг буруу байна.','Show':'Харах','Hide':'Нуух','Use both letters and numbers.':'Үсэг, тоо хоёулаа орсон байх ёстой.','This password is too easy to guess.':'Амархан таагдах нууц үг байна. Өөрийг сонгоорой.','Too many requests. Wait a minute.':'Хэт олон удаа оролдлоо. Нэг минут хүлээгээрэй.','Too fast. Try again.':'Хэтэрхий хурдан байна. Дахиад үзээрэй.','Now':'Одоо','Log in to play past level 10.':'10-р үеэс цааш нэвтэрч тоглоно.',
+const MN={'Tap a found word to hear it.':'Олсон үгээ дарвал дуудлага нь сонсогдоно.','Word Search':'Үг хайх','Level':'Үе','Time':'Хугацаа','Found':'Олсон','Leaderboard':'Шилдэг тоглогчид','New game':'Шинэ тоглоом','Restart level':'Үеийг дахин эхлэх','Next level':'Дараагийн үе','Log in':'Нэвтрэх','Log out':'Гарах','Create account':'Бүртгүүлэх','I have an account':'Бүртгэлтэй бол нэвтрэх','Forgot password?':'Нууц үгээ мартсан','Continue with Google':'Google-ээр нэвтрэх','or use email':'эсвэл имэйлээр','Username':'Хэрэглэгчийн нэр','Email':'Имэйл','Password':'Нууц үг','New password':'Шинэ нууц үг','Save password':'Нууц үг хадгалах','Rank':'Байр','Current password':'Одоогийн нууц үг','Current password is wrong.':'Одоогийн нууц үг буруу байна.','Show':'Харах','Hide':'Нуух','Use both letters and numbers.':'Үсэг, тоо хоёулаа орсон байх ёстой.','This password is too easy to guess.':'Амархан таагдах нууц үг байна. Өөрийг сонгоорой.','Too many requests. Wait a minute.':'Хэт олон удаа оролдлоо. Нэг минут хүлээгээрэй.','Too fast. Try again.':'Хэтэрхий хурдан байна. Дахиад үзээрэй.','Now':'Одоо','Log in to play past level 10.':'10-р үеэс цааш нэвтэрч тоглоно.',
  'Profile':'Миний мэдээлэл','Player name':'Тоглогчийн нэр','Save':'Хадгалах',
  'Levels passed':'Давсан үе','Add photo':'Зураг нэмэх','Change photo':'Зураг солих','Remove photo':'Зураг устгах','Could not use this photo.':'Энэ зураг болохгүй байна. JPG эсвэл PNG зураг сонгоорой.','Set password':'Нууц үг үүсгэх','Change password':'Нууц үг солих','Repeat new password':'Шинэ нууц үгээ давтах','Code from email':'Имэйлээр ирсэн код',
  'Saved.':'Хадгаллаа.','Password saved.':'Нууц үг хадгалагдлаа.','Passwords do not match.':'Хоёр нууц үг таарахгүй байна.',
@@ -157,18 +157,17 @@ function open_(m){setMode(m);hidePass();if(!$('auth').open)$('auth').showModal()
 let photo=null;
 function avatar(el){
  if(photo){const i=new Image();i.src=photo;i.alt='';el.replaceChildren(i)}
- else el.textContent=me?([...myName][0]||'?').toUpperCase():T('Guest')[0];
- el.classList.toggle('guest',!me);
+ else el.textContent=([...myName][0]||'?').toUpperCase();
 }
-// Дээд талд нэвтэрсэн эсэхийг харуулна. Зураг, нэр дээр дарахад Profile нээгдэнэ
+// Нэвтэрсэн хүний зураг, нэрийг дээд талд харуулна. Дарахад Profile нээгдэнэ
 function renderWho(){
- $('myname').textContent=me?myName:T('Guest');
+ $('myname').textContent=myName;
  avatar($('badge'));avatar($('bigpic'));
 }
 function show(user){
  if(user?.id!==me?.id)photo=null,myName=user?(user.user_metadata.name||user.email||'').split('@')[0].slice(0,16):'';
  me=user||null;signedIn=!!user;
- $('open').hidden=signedIn;
+ $('open').hidden=signedIn;$('me').hidden=!signedIn;
  if(signedIn&&mode!=='save'&&$('auth').open)$('auth').close();
  renderWho();
 }
@@ -307,7 +306,7 @@ $('file').onchange=async()=>{
  await savePhoto(img);
 };
 $('me').onclick=async()=>{
- if(!me)return open_('login');
+ if(!me)return;
  try{
   const p=await rpc('my_profile');
   if(!p)throw Error('Profile not found.');
