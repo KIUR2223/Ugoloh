@@ -2,7 +2,13 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Word Search</title><meta name="description" content="Free online word search game with a timer.">
 <link rel="stylesheet" href="style.css"></head><body>
-<header><span id="who">Playing as guest</span><button id="open" type="button">Log in</button><button id="out" type="button" hidden>Log out</button></header>
+<header><button id="lang" type="button">Монгол</button><span id="who">Playing as guest</span><button id="open" type="button">Log in</button><button id="me" type="button" hidden>Profile</button><button id="out" type="button" hidden>Log out</button></header>
+<dialog id="nick" aria-labelledby="ntitle"><form id="nform" class="card">
+<h2 id="ntitle">Тоглох нэр / Player name</h2><input id="nname" maxlength="16" autocomplete="off" aria-label="Player name">
+<button>Хадгалах / Save</button><p id="nmsg" aria-live="polite"></p></form></dialog>
+<dialog id="prof" aria-labelledby="ptitle"><form id="pform" class="card">
+<h2 id="ptitle">Profile</h2><p id="pinfo"></p><input id="pname" maxlength="16" autocomplete="off" aria-label="Player name">
+<button>Save name</button><button type="button" id="pclose">Close</button><p id="pmsg" aria-live="polite"></p></form></dialog>
 <dialog id="auth" aria-labelledby="atitle"><form id="account" novalidate>
 <button id="x" type="button" aria-label="Close">×</button><h2 id="atitle">Log in</h2>
 <button id="google" type="button">Continue with Google</button><p class="or">or use email</p>
@@ -15,7 +21,7 @@
 <main>
 <div id="grid" aria-label="Letter grid"></div>
 <aside><h1>Word Search</h1>
-<div class="stats"><div><small>Time</small><span id="time">0:00</span></div><div><small>Found</small><span id="count">0/10</span></div></div>
+<div class="stats"><div><small>Level</small><span id="level">1</span></div><div><small>Time</small><span id="time">0:00</span></div><div><small>Found</small><span id="count">0/10</span></div></div>
 <ul id="words"></ul><p id="msg" aria-live="polite"></p><button id="new">New game</button></aside>
 </main>
 <section id="board"><h2>Leaderboard</h2><ol id="top"></ol></section>
