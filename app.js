@@ -84,20 +84,22 @@ function chip(w,clue){
  if(clue){li.dataset.clue=clue;li.append(gloss(clue))}
  return li;
 }
-function gloss(t){const s=document.createElement('span');s.lang='mn';s.textContent=t;return s}
+function gloss(t,l='mn'){const s=document.createElement('span');s.lang=l;s.textContent=t;return s}
 // Олсон үг жагсаалтын аль мөр болохыг олно
 function rowOf(w,mn){
  const rows=[...$('words').children].filter(li=>!li.classList.contains('done')),mask=w[0]+'_'.repeat(w.length-1);
  return rows.find(li=>li.dataset.w===w)||rows.find(li=>li.dataset.w===mask&&(!li.dataset.clue||li.dataset.clue===mn));
 }
-// Олсон англи үгийг дарахад дуудлагыг нь browser өөрөө уншина
+// Олсон үгийг дарахад англи дуудлагыг нь browser өөрөө уншина (монгол үгэнд англи орчуулгыг нь)
 const canSpeak='speechSynthesis' in window;
 function speak(w){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(w.toLowerCase());u.lang='en-US';u.rate=.85;speechSynthesis.speak(u)}
-function reveal(li,w,mn,color){
+// mn = англи үгийн монгол утга, en = монгол үгийн англи утга. COW-үнээ, НОМ-book хэлбэрээр харуулна
+function reveal(li,w,mn,en,color){
+ const mean=mn||en;
  li.className='done';li.style.setProperty('--c',color);
- const b=document.createElement(mn&&canSpeak?'button':'b');b.textContent=w;
- if(mn&&canSpeak){b.type='button';b.onclick=()=>speak(w);$('hear').hidden=false}
- li.replaceChildren(b,...(mn?[gloss(mn)]:[]));
+ const b=document.createElement(mean&&canSpeak?'button':'b');b.textContent=w;
+ if(mean&&canSpeak){b.type='button';b.onclick=()=>speak(mn?w:en);$('hear').hidden=false}
+ li.replaceChildren(b,...(mean?[gloss('-'+mean,mn?'mn':'en')]:[]));
 }
 // Сонгосон үгийг серверт шалгуулна. Бүх үг олдвол r.time ирж, үе дуусна
 async function finish(end){
@@ -107,7 +109,7 @@ async function finish(end){
   const r=await api('guess',{id:game,a,b:end});
   if(!r.word||game!==id)return;
   const color=INK[(r.found-1)%INK.length],li=rowOf(r.word,r.mn);
-  stroke(a,end,color);path.forEach(i=>cells[i].classList.add('found'));if(li)reveal(li,r.word,r.mn,color);
+  stroke(a,end,color);path.forEach(i=>cells[i].classList.add('found'));if(li)reveal(li,r.word,r.mn,r.en,color);
   found=Math.max(found,r.found);$('count').textContent=found+'/'+total;
   if(r.time!==undefined){
    clearInterval(timer);$('time').textContent=fmt(r.time);won=true;saved=level+1;

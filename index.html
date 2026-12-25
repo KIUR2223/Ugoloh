@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Word Search · Үг хайх</title><meta name="description" content="Free online word search game in Mongolian and English. Үг хайх үнэгүй тоглоом.">
 <meta name="theme-color" content="#17123a">
-<link rel="stylesheet" href="style.css?v=11"></head><body>
+<link rel="stylesheet" href="style.css?v=14"></head><body>
 <!-- ДЭЭД МӨР: нэр, хэлний туг, тоглогч -->
 <header>
 <h1>Word Search</h1>
@@ -64,25 +64,31 @@
 <ul id="words"></ul><small id="hear" hidden>Tap a found word to hear it.</small><p id="msg" aria-live="polite"></p><button id="new" class="main">New game</button></aside>
 </main>
 <section id="board"><h2>Leaderboard</h2><ol id="top"></ol></section>
-<!-- ТОГЛООМЫН ТУХАЙ: data-l="mn" монгол, data-l="en" англи. Сонгосон хэл нь л харагдана -->
+<!-- ТОГЛООМЫН ТУХАЙ: data-l="mn" монгол, data-l="en" англи. Сонгосон хэл нь л харагдана. Анхандаа хаалттай, гарчиг дээр дарахад нээгдэнэ -->
 <section id="about">
-<div data-l="mn" lang="mn">
-<h2>Тоглоомын тухай</h2><p>Үг хайх бол үсгийн хүснэгтээс нуугдсан үгсийг олдог үнэгүй тоглоом. Монгол, англи хоёр хэл дээр тоглоно.</p>
+<details data-l="mn" lang="mn">
+<summary><h2>Тоглоомын тухай</h2></summary><p>Үг хайх бол үсгийн хүснэгтээс нуугдсан үгсийг олдог үнэгүй тоглоом. Монгол, англи хоёр хэл дээр тоглоно.</p>
 <div class="cards">
 <div><h3>Хэрхэн тоглох вэ</h3><ul><li>Жагсаалтад байгаа үгийг хүснэгтээс хайна.</li><li>Үгийн эхний үсгээс сүүлийн үсэг хүртэл хуруу эсвэл хулганаараа чирнэ. Эхний, сүүлийн үсэг дээр нь дарж бас болно.</li><li>Үг хөндлөн, босоо, ташуу байж болно.</li><li>Дээд талын туг дээр дарж хэлээ солино.</li></ul></div>
 <div><h3>Үе хэрхэн давах вэ</h3><ul><li>Бүх үгийг олоход үе давж, дараагийн үе нээгдэнэ. Нэг үеийг 1 цагийн дотор дуусгана.</li><li>Үе ахих тусам үг олширч, ташуу үг, төөрөгдүүлэх үсэг нэмэгдэнэ. Монгол дээр 9-р үеэс урвуу үг гарна.</li><li>12-р үеэс зарим үг далдлагдана. Зөвхөн эхний үсэг, урт нь харагдана. Англи дээр монгол утга нь туслана.</li><li>5 дахь үе бүр арай амар.</li><li>Бүртгэлгүй бол 10-р үе хүртэл тоглоно.</li></ul></div>
-<div><h3>Давуу тал</h3><ul><li>Англи үг олоход монгол утга нь гарна. Дарж дуудлагыг нь сонсоно.</li><li>Энгийн үгнээс эхэлж, аажмаар ахина. Үгийн сангаа тоглонгоо баяжуулна.</li><li>Утас, компьютер аль алин дээр нь юм суулгахгүй тоглоно.</li><li>Бүртгүүлбэл үе, шилдэг хугацаа чинь хадгалагдаж, шилдэг тоглогчдын жагсаалтад орно.</li></ul></div>
-</div></div>
-<div data-l="en" lang="en">
-<h2>About the game</h2><p>Word Search is a free game where you find words hidden in a grid of letters. Play it in Mongolian or English.</p>
+<div><h3>Давуу тал</h3><ul><li>Англи үг олоход монгол утга нь, монгол үг олоход англи утга нь гарна. Дарж англи дуудлагыг нь сонсоно.</li><li>Энгийн үгнээс эхэлж, аажмаар ахина. Үгийн сангаа тоглонгоо баяжуулна.</li><li>Утас, компьютер аль алин дээр нь юм суулгахгүй тоглоно.</li><li>Бүртгүүлбэл үе, шилдэг хугацаа чинь хадгалагдаж, шилдэг тоглогчдын жагсаалтад орно.</li></ul></div>
+</div></details>
+<details data-l="en" lang="en">
+<summary><h2>About the game</h2></summary><p>Word Search is a free game where you find words hidden in a grid of letters. Play it in Mongolian or English.</p>
 <div class="cards">
 <div><h3>How to play</h3><ul><li>Look in the grid for the words on the list.</li><li>Drag from the first letter of a word to the last. You can also tap the first letter, then the last.</li><li>Words can run across, down or diagonally.</li><li>Tap a flag at the top to switch language.</li></ul></div>
 <div><h3>How to pass a level</h3><ul><li>Find every word to pass the level and open the next one. Finish each level within 1 hour.</li><li>Higher levels add more words, diagonals and misleading letters. In Mongolian, some words run backwards from level 9.</li><li>From level 12 some words are hidden. You see only the first letter and the length. In English, the Mongolian meaning helps you.</li><li>Every 5th level is a little easier.</li><li>You can play up to level 10 without an account.</li></ul></div>
-<div><h3>Why play</h3><ul><li>Find an English word to see its meaning in Mongolian. Tap it to hear how it sounds.</li><li>It starts with simple words and builds up slowly, so you learn vocabulary as you play.</li><li>It works on phones and computers with nothing to install.</li><li>With an account, your level and best times are saved and you appear on the leaderboard.</li></ul></div>
-</div></div>
+<div><h3>Why play</h3><ul><li>Find an English word to see its meaning in Mongolian, or a Mongolian word to see it in English. Tap it to hear the English.</li><li>It starts with simple words and builds up slowly, so you learn vocabulary as you play.</li><li>It works on phones and computers with nothing to install.</li><li>With an account, your level and best times are saved and you appear on the leaderboard.</li></ul></div>
+</div></details>
 </section>
 <!-- ЗАР СУРТАЛЧИЛГАА: доорх div доторх үгийг зарын код эсвэл зургаараа солино.
      Google AdSense зэрэг гадны код тавибал _headers файлын Content-Security-Policy-д хаягийг нь нэмэх хэрэгтэй -->
-<div class="ad">Advertisement</div>
+<!-- Одоо шинэ жилийн мэндчилгээ байна. Зургууд нь img/ хавтаст. Буцаахдаа доорх мөрийг <div class="ad">Advertisement</div> болгоно -->
+<div class="ad"><picture data-l="mn"><source media="(max-width:560px)" srcset="img/newyear-mn-phone.webp" width="1074" height="1116"><img src="img/newyear-mn.webp" width="1456" height="520" loading="lazy" alt="Шинэ жилийн мэнд хүргэе! 2027 онд аз жаргал, амжилтаа олоорой."></picture><picture data-l="en"><source media="(max-width:560px)" srcset="img/newyear-en-phone.webp" width="1074" height="1116"><img src="img/newyear-en.webp" width="1456" height="520" loading="lazy" alt="Happy New Year! May you find everything you are looking for in 2027."></picture></div>
+<!-- ЗАР АВНА: холбоо барих имэйлээ солибол хоёр мөрөнд хоёуланд нь солино -->
+<aside class="hire">
+<p data-l="mn" lang="mn"><b>Энд зараа байршуулаарай</b><span>Нэг сарын хугацаатай зар, сурталчилгаа авч байна.</span></p><a class="main" data-l="mn" lang="mn" href="mailto:enkhmyagmarkiu@gmail.com?subject=%D0%97%D0%B0%D1%80%20%D0%B1%D0%B0%D0%B9%D1%80%D1%88%D1%83%D1%83%D0%BB%D0%B0%D1%85">Имэйл бичих</a>
+<p data-l="en" lang="en"><b>Advertise here</b><span>One-month ad placements are available.</span></p><a class="main" data-l="en" lang="en" href="mailto:enkhmyagmarkiu@gmail.com?subject=Advertising%20on%20Ugoloh">Email us</a>
+</aside>
 <footer><a href="privacy.html"><span data-l="mn">Нууцлалын бодлого</span><span data-l="en">Privacy Policy</span></a></footer>
-<script src="vendor/supabase.js"></script><script src="config.js"></script><script src="app.js?v=11"></script></body></html>
+<script src="vendor/supabase.js"></script><script src="config.js"></script><script src="app.js?v=12"></script></body></html>

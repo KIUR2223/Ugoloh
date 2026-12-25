@@ -1,7 +1,7 @@
 // npm start: сайтыг өөрийн компьютер дээр ажиллуулна (http://localhost:3000)
 import http from 'node:http';import {readFile} from 'node:fs/promises';import path from 'node:path';
 const root=path.resolve(process.argv[2]||'.'),port=process.env.PORT||3000;
-const type={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.woff2':'font/woff2'};
+const type={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.woff2':'font/woff2','.webp':'image/webp'};
 const head=Object.fromEntries((await readFile(path.join(root,'_headers'),'utf8')).split('\n').filter(l=>/^\s+\S+:/.test(l)&&!/Strict-Transport/.test(l)).map(l=>{const i=l.indexOf(':');return [l.slice(0,i).trim(),l.slice(i+1).trim()]}));
 http.createServer(async(q,r)=>{
  try{

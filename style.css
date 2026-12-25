@@ -41,8 +41,8 @@ aside{display:flex;flex-direction:column;gap:20px}
 .stats small{display:block}.stats span{font-size:1.7rem;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.2}
 #words{display:flex;flex-wrap:wrap;gap:8px}#words li{padding:6px 12px;border-radius:10px;background:var(--panel);font-size:.92rem;font-weight:700;letter-spacing:.02em}
 #words li.done{background:var(--c);color:var(--ink)}#words li.done b{font-weight:800;text-decoration:line-through}#words li button{font-weight:800}
-/* Монгол утга */
-#words li span{margin-left:8px;font-weight:600;letter-spacing:0;color:var(--soft)}#words li.done span{color:inherit}
+/* Үгийн утга */
+#words li span{margin-left:8px;font-weight:600;letter-spacing:0;color:var(--soft)}#words li.done span{margin-left:0;color:inherit}
 #words li button{padding:6px 0;margin:-6px 0}
 #msg{margin:0;color:var(--sun);font-weight:700}#msg:empty{display:none}
 
@@ -57,10 +57,14 @@ aside{display:flex;flex-direction:column;gap:20px}
 html[lang=en] [data-l=mn],html[lang=mn] [data-l=en]{display:none}
 /* Тоглоомын тухай */
 #about{max-width:1000px;margin:auto;padding:0 16px 32px}#about p{margin:8px 0 16px;color:var(--soft)}
+#about summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-radius:14px;background:var(--panel);cursor:pointer;list-style:none}#about summary::-webkit-details-marker{display:none}
+#about summary:hover{background:var(--raise)}#about summary::after{content:'▾';color:var(--sun);font-size:1.2rem}#about details[open] summary::after{content:'▴'}#about details p{margin-top:16px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.cards>div{padding:20px;border-radius:20px;background:var(--panel)}
 .cards h3{margin:0 0 10px;font-size:1.05rem;font-weight:800;color:var(--sun)}.cards ul{display:grid;gap:8px;padding-left:18px;list-style:disc}.cards li::marker{color:var(--pink)}
 .doc .flags{width:max-content;margin-left:auto}.doc h2{margin-top:24px}.doc p{margin:8px 0}
 .ad{max-width:728px;min-height:90px;margin:0 auto 24px;display:grid;place-items:center;border-radius:14px;background:#1d1747;color:#8d83c4;font-size:.85rem}
+.ad:has(picture){width:calc(100% - 32px);background:none}.ad picture,.ad img{width:100%}.ad img{display:block;height:auto;border-radius:14px}
+.hire{max-width:728px;width:calc(100% - 32px);margin:-8px auto 24px;padding:16px 20px;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;border:2px dashed var(--line);border-radius:14px}.hire p{margin:0}.hire b,.hire span{display:block}.hire span{margin-top:2px;color:var(--soft);font-size:.92rem}.hire a{text-decoration:none}
 footer{text-align:center;padding:16px}footer a,.doc a{color:var(--soft)}.doc{display:block;max-width:680px;padding:24px 16px}
 
 /* Цонхнууд */
