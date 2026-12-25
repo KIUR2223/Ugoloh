@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Word Search</title><meta name="description" content="Free online word search game with a timer.">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><span id="who">Playing as guest</span><button id="open" type="button">Log in</button><button id="out" type="button" hidden>Log out</button></header>
+<dialog id="auth" aria-labelledby="atitle"><form id="account" novalidate>
+<button id="x" type="button" aria-label="Close">×</button><h2 id="atitle">Log in</h2>
+<button id="google" type="button">Continue with Google</button><p class="or">or use email</p>
+<label id="fname">Username<input id="name" maxlength="16" autocomplete="nickname"></label>
+<label id="femail">Email<input id="email" type="email" autocomplete="email"></label>
+<label>Password<input id="pass" type="password" maxlength="72" autocomplete="current-password"></label>
+<button id="go">Log in</button><p id="amsg" aria-live="polite"></p>
+<div class="links"><button id="swap" type="button">Create account</button><button id="forgot" type="button">Forgot password?</button></div>
+</form></dialog>
+<main>
+<div id="grid" aria-label="Letter grid"></div>
+<aside><h1>Word Search</h1>
+<div class="stats"><div><small>Time</small><span id="time">0:00</span></div><div><small>Found</small><span id="count">0/10</span></div></div>
+<ul id="words"></ul><p id="msg" aria-live="polite"></p><button id="new">New game</button></aside>
+</main>
+<section id="board"><h2>Leaderboard</h2><ol id="top"></ol></section>
+<!-- AD SLOT: replace the text inside this div with your ad code or image -->
+<div class="ad">Advertisement</div>
+<footer><a href="privacy.html">Privacy Policy</a></footer><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script><script src="app.js"></script></body></html>
