@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Word Search · Үг хайх</title><meta name="description" content="Free online word search game in Mongolian and English. Үг хайх үнэгүй тоглоом.">
 <meta name="theme-color" content="#17123a">
-<link rel="stylesheet" href="style.css?v=9"></head><body>
+<link rel="stylesheet" href="style.css?v=11"></head><body>
 <!-- ДЭЭД МӨР: нэр, хэлний туг, тоглогч -->
 <header>
 <h1>Word Search</h1>
@@ -48,7 +48,7 @@
 <!-- НЭВТРЭХ / БҮРТГҮҮЛЭХ: код нь app.js-ийн 4-р хэсэгт -->
 <dialog id="auth" aria-labelledby="atitle"><form id="account" class="card" novalidate>
 <button id="x" class="x" type="button" aria-label="Close">×</button><h2 id="atitle">Log in</h2>
-<button id="google" type="button">Continue with Google</button><p class="or">or use email</p>
+<button id="google" type="button"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Continue with Google</button><p class="or">or use email</p>
 <label id="fname">Username<input id="name" maxlength="16" autocomplete="nickname"></label>
 <label id="femail">Email<input id="email" type="email" autocomplete="email"></label>
 <label>Password<input id="pass" type="password" maxlength="72" autocomplete="current-password"></label>
@@ -61,11 +61,28 @@
 <div id="board-box"><svg id="ink" aria-hidden="true"></svg><div id="grid" aria-label="Letter grid"></div></div>
 <aside>
 <div class="stats"><div><small>Level</small><span id="level">1</span></div><div><small>Time</small><span id="time">0:00</span></div><div><small>Found</small><span id="count">0/0</span></div></div>
-<ul id="words"></ul><p id="msg" aria-live="polite"></p><button id="new" class="main">New game</button></aside>
+<ul id="words"></ul><small id="hear" hidden>Tap a found word to hear it.</small><p id="msg" aria-live="polite"></p><button id="new" class="main">New game</button></aside>
 </main>
 <section id="board"><h2>Leaderboard</h2><ol id="top"></ol></section>
+<!-- ТОГЛООМЫН ТУХАЙ: data-l="mn" монгол, data-l="en" англи. Сонгосон хэл нь л харагдана -->
+<section id="about">
+<div data-l="mn" lang="mn">
+<h2>Тоглоомын тухай</h2><p>Үг хайх бол үсгийн хүснэгтээс нуугдсан үгсийг олдог үнэгүй тоглоом. Монгол, англи хоёр хэл дээр тоглоно.</p>
+<div class="cards">
+<div><h3>Хэрхэн тоглох вэ</h3><ul><li>Жагсаалтад байгаа үгийг хүснэгтээс хайна.</li><li>Үгийн эхний үсгээс сүүлийн үсэг хүртэл хуруу эсвэл хулганаараа чирнэ. Эхний, сүүлийн үсэг дээр нь дарж бас болно.</li><li>Үг хөндлөн, босоо, ташуу байж болно.</li><li>Дээд талын туг дээр дарж хэлээ солино.</li></ul></div>
+<div><h3>Үе хэрхэн давах вэ</h3><ul><li>Бүх үгийг олоход үе давж, дараагийн үе нээгдэнэ. Нэг үеийг 1 цагийн дотор дуусгана.</li><li>Үе ахих тусам үг олширч, ташуу үг, төөрөгдүүлэх үсэг нэмэгдэнэ. Монгол дээр 9-р үеэс урвуу үг гарна.</li><li>12-р үеэс зарим үг далдлагдана. Зөвхөн эхний үсэг, урт нь харагдана. Англи дээр монгол утга нь туслана.</li><li>5 дахь үе бүр арай амар.</li><li>Бүртгэлгүй бол 10-р үе хүртэл тоглоно.</li></ul></div>
+<div><h3>Давуу тал</h3><ul><li>Англи үг олоход монгол утга нь гарна. Дарж дуудлагыг нь сонсоно.</li><li>Энгийн үгнээс эхэлж, аажмаар ахина. Үгийн сангаа тоглонгоо баяжуулна.</li><li>Утас, компьютер аль алин дээр нь юм суулгахгүй тоглоно.</li><li>Бүртгүүлбэл үе, шилдэг хугацаа чинь хадгалагдаж, шилдэг тоглогчдын жагсаалтад орно.</li></ul></div>
+</div></div>
+<div data-l="en" lang="en">
+<h2>About the game</h2><p>Word Search is a free game where you find words hidden in a grid of letters. Play it in Mongolian or English.</p>
+<div class="cards">
+<div><h3>How to play</h3><ul><li>Look in the grid for the words on the list.</li><li>Drag from the first letter of a word to the last. You can also tap the first letter, then the last.</li><li>Words can run across, down or diagonally.</li><li>Tap a flag at the top to switch language.</li></ul></div>
+<div><h3>How to pass a level</h3><ul><li>Find every word to pass the level and open the next one. Finish each level within 1 hour.</li><li>Higher levels add more words, diagonals and misleading letters. In Mongolian, some words run backwards from level 9.</li><li>From level 12 some words are hidden. You see only the first letter and the length. In English, the Mongolian meaning helps you.</li><li>Every 5th level is a little easier.</li><li>You can play up to level 10 without an account.</li></ul></div>
+<div><h3>Why play</h3><ul><li>Find an English word to see its meaning in Mongolian. Tap it to hear how it sounds.</li><li>It starts with simple words and builds up slowly, so you learn vocabulary as you play.</li><li>It works on phones and computers with nothing to install.</li><li>With an account, your level and best times are saved and you appear on the leaderboard.</li></ul></div>
+</div></div>
+</section>
 <!-- ЗАР СУРТАЛЧИЛГАА: доорх div доторх үгийг зарын код эсвэл зургаараа солино.
      Google AdSense зэрэг гадны код тавибал _headers файлын Content-Security-Policy-д хаягийг нь нэмэх хэрэгтэй -->
 <div class="ad">Advertisement</div>
-<footer><a href="privacy.html">Privacy Policy</a></footer>
-<script src="vendor/supabase.js"></script><script src="config.js"></script><script src="app.js?v=9"></script></body></html>
+<footer><a href="privacy.html"><span data-l="mn">Нууцлалын бодлого</span><span data-l="en">Privacy Policy</span></a></footer>
+<script src="vendor/supabase.js"></script><script src="config.js"></script><script src="app.js?v=11"></script></body></html>

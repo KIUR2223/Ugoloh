@@ -15,11 +15,11 @@ function api(path,d){
 }
 const fail=e=>$('msg').textContent=T(e.message);
 const fmt=s=>(s/60|0)+':'+String(s%60).padStart(2,'0');
-const item=(text,key)=>{const li=document.createElement('li');li.textContent=text;if(key)li.id='w-'+key;return li};
+const item=text=>{const li=document.createElement('li');li.textContent=text;return li};
 
 // ===== 2. ХЭЛ (англи / монгол) =====
 // Шинэ орчуулга нэмэхдээ 'English':'Монгол' хэлбэрээр энд бичнэ. Монгол утга нь давхцах ёсгүй
-const MN={'Word Search':'Үг хайх','Level':'Үе','Time':'Хугацаа','Found':'Олсон','Leaderboard':'Шилдэг тоглогчид','New game':'Шинэ тоглоом','Restart level':'Үеийг дахин эхлэх','Next level':'Дараагийн үе','Log in':'Нэвтрэх','Log out':'Гарах','Create account':'Бүртгүүлэх','I have an account':'Бүртгэлтэй юу? Нэвтрэх','Forgot password?':'Нууц үг мартсан?','Continue with Google':'Google-ээр нэвтрэх','or use email':'эсвэл имэйлээр','Username':'Хэрэглэгчийн нэр','Email':'Имэйл','Password':'Нууц үг','New password':'Шинэ нууц үг','Save password':'Нууц үг хадгалах','Guest':'Зочин','Rank':'Байр','Current password':'Одоогийн нууц үг','Current password is wrong.':'Одоогийн нууц үг буруу байна.','Show':'Харах','Hide':'Нуух','Use both letters and numbers.':'Үсэг, тоо хоёуланг нь оруулна уу.','This password is too easy to guess.':'Энэ нууц үгийг таахад хэт амархан байна.','Too many requests. Wait a minute.':'Хэт олон оролдлоо. Нэг минут хүлээнэ үү.','Too fast. Try again.':'Хэт хурдан байна. Дахин оролдоно уу.','Level complete!':'Үе дууслаа!','Log in to play past level 10.':'10-р үеэс цааш тоглохын тулд нэвтэрнэ үү.',
+const MN={'Tap a found word to hear it.':'Олсон үгээ дарж дуудлагыг нь сонсоорой.','Word Search':'Үг хайх','Level':'Үе','Time':'Хугацаа','Found':'Олсон','Leaderboard':'Шилдэг тоглогчид','New game':'Шинэ тоглоом','Restart level':'Үеийг дахин эхлэх','Next level':'Дараагийн үе','Log in':'Нэвтрэх','Log out':'Гарах','Create account':'Бүртгүүлэх','I have an account':'Бүртгэлтэй юу? Нэвтрэх','Forgot password?':'Нууц үг мартсан?','Continue with Google':'Google-ээр нэвтрэх','or use email':'эсвэл имэйлээр','Username':'Хэрэглэгчийн нэр','Email':'Имэйл','Password':'Нууц үг','New password':'Шинэ нууц үг','Save password':'Нууц үг хадгалах','Guest':'Зочин','Rank':'Байр','Current password':'Одоогийн нууц үг','Current password is wrong.':'Одоогийн нууц үг буруу байна.','Show':'Харах','Hide':'Нуух','Use both letters and numbers.':'Үсэг, тоо хоёуланг нь оруулна уу.','This password is too easy to guess.':'Энэ нууц үгийг таахад хэт амархан байна.','Too many requests. Wait a minute.':'Хэт олон оролдлоо. Нэг минут хүлээнэ үү.','Too fast. Try again.':'Хэт хурдан байна. Дахин оролдоно уу.','Level complete!':'Үе дууслаа!','Log in to play past level 10.':'10-р үеэс цааш тоглохын тулд нэвтэрнэ үү.',
  'Profile':'Миний мэдээлэл','Player name':'Тоглогчийн нэр','Save':'Хадгалах',
  'Your passed levels':'Таны давсан үеүүд','Add photo':'Зураг нэмэх','Change photo':'Зураг солих','Remove photo':'Зураг устгах','Could not use this photo.':'Энэ зургийг ашиглах боломжгүй. JPG эсвэл PNG зураг сонгоно уу.','Set password':'Нууц үг үүсгэх','Change password':'Нууц үг солих','Repeat new password':'Шинэ нууц үгээ давтах','Code from email':'Имэйлээр ирсэн код',
  'Saved.':'Хадгаллаа.','Password saved.':'Нууц үг хадгалагдлаа.','Passwords do not match.':'Хоёр нууц үг таарахгүй байна.',
@@ -62,7 +62,7 @@ async function newGame(){
  $('grid').style.gridTemplateColumns=`repeat(${N},1fr)`;$('grid').style.setProperty('--n',N);
  $('ink').setAttribute('viewBox',`0 0 ${N} ${N}`);$('ink').replaceChildren();
  $('grid').replaceChildren(...[...g.grid].map((l,i)=>{const b=document.createElement('button');b.type='button';b.textContent=l;b.dataset.i=i;return b}));
- cells=[...$('grid').children];$('words').replaceChildren(...g.words.map(w=>item(w,w)));
+ cells=[...$('grid').children];$('words').replaceChildren(...g.words.map((w,i)=>chip(w,g.clues?.[i])));$('hear').hidden=true;
  $('count').textContent='0/'+total;$('msg').textContent='';$('time').textContent='0:00';
  clearInterval(timer);t0=Date.now();timer=setInterval(()=>$('time').textContent=fmt((Date.now()-t0)/1000|0),250);
 }
@@ -78,6 +78,27 @@ function paint(path){
  cells.forEach((el,i)=>el.classList.toggle('sel',path.includes(i)));
  if(pen)pen.remove();pen=path.length?stroke(path[0],path[path.length-1],'#ff5fa8'):null;
 }
+// Үгийн жагсаалтын нэг мөр. Далд үг серверээс "J______" хэлбэрээр ирнэ, clue = монгол утга (англи үгэнд)
+function chip(w,clue){
+ const li=item(w.includes('_')?w[0]+' _'.repeat(w.length-1):w);li.dataset.w=w;
+ if(clue){li.dataset.clue=clue;li.append(gloss(clue))}
+ return li;
+}
+function gloss(t){const s=document.createElement('span');s.lang='mn';s.textContent=t;return s}
+// Олсон үг жагсаалтын аль мөр болохыг олно
+function rowOf(w,mn){
+ const rows=[...$('words').children].filter(li=>!li.classList.contains('done')),mask=w[0]+'_'.repeat(w.length-1);
+ return rows.find(li=>li.dataset.w===w)||rows.find(li=>li.dataset.w===mask&&(!li.dataset.clue||li.dataset.clue===mn));
+}
+// Олсон англи үгийг дарахад дуудлагыг нь browser өөрөө уншина
+const canSpeak='speechSynthesis' in window;
+function speak(w){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(w.toLowerCase());u.lang='en-US';u.rate=.85;speechSynthesis.speak(u)}
+function reveal(li,w,mn,color){
+ li.className='done';li.style.setProperty('--c',color);
+ const b=document.createElement(mn&&canSpeak?'button':'b');b.textContent=w;
+ if(mn&&canSpeak){b.type='button';b.onclick=()=>speak(w);$('hear').hidden=false}
+ li.replaceChildren(b,...(mn?[gloss(mn)]:[]));
+}
 // Сонгосон үгийг серверт шалгуулна. Бүх үг олдвол r.time ирж, үе дуусна
 async function finish(end){
  const a=start,path=line(a,end),game=id;start=null;paint([]);
@@ -85,8 +106,8 @@ async function finish(end){
  try{
   const r=await api('guess',{id:game,a,b:end});
   if(!r.word||game!==id)return;
-  const color=INK[(r.found-1)%INK.length],li=$('w-'+r.word);
-  stroke(a,end,color);path.forEach(i=>cells[i].classList.add('found'));li.className='done';li.style.setProperty('--c',color);
+  const color=INK[(r.found-1)%INK.length],li=rowOf(r.word,r.mn);
+  stroke(a,end,color);path.forEach(i=>cells[i].classList.add('found'));if(li)reveal(li,r.word,r.mn,color);
   found=Math.max(found,r.found);$('count').textContent=found+'/'+total;
   if(r.time!==undefined){
    clearInterval(timer);$('time').textContent=fmt(r.time);won=true;saved=level+1;
