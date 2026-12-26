@@ -367,3 +367,8 @@ if(snow){
  }).observe(snow);
  if(!still)new IntersectionObserver(([e])=>{cancelAnimationFrame(raf);if(e.isIntersecting){last=performance.now();raf=requestAnimationFrame(step)}}).observe(snow);
 }
+
+// Leaderboard 30 секунд тутам болон tab руу буцаж ороход шинэчлэгдэнэ. Алдвал чимээгүй, дараагийн удаа дахин оролдоно
+const refresh=()=>{if(!document.hidden)board().catch(()=>{})};
+setInterval(refresh,30000);
+document.addEventListener('visibilitychange',refresh);
