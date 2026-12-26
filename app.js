@@ -54,10 +54,12 @@ function stroke(a,b,color){
  for(const [k,v] of [['x1',a%N+.5],['y1',(a/N|0)+.5],['x2',b%N+.5],['y2',(b/N|0)+.5],['stroke',color]])l.setAttribute(k,v);
  $('ink').append(l);return l;
 }
+let run=0;
 async function newGame(){
  // Зочин 10-р үе хүртэл тоглоно, цааш нь бүртгүүлэх шаардлагатай
  if(!signedIn&&saved>10){$('msg').textContent=T('Log in to play past level 10.');open_('register');return}
- const g=await api('new',{lv:saved});id=g.id;found=0;start=null;won=false;N=g.size;level=saved=g.level;if(signedIn&&pass){pass=null;keep('pass',null)}total=g.words.length;
+ // Хурдан олон дарахад зөвхөн хамгийн сүүлийн хүсэлтийг хэрэглэнэ
+ const my=++run,g=await api('new',{lv:saved});if(my!==run)return;id=g.id;found=0;start=null;won=false;N=g.size;level=saved=g.level;if(signedIn&&pass){pass=null;keep('pass',null)}total=g.words.length;
  $('level').textContent=level;$('new').textContent=T('Restart level');$('new').className='quiet';
  $('grid').style.gridTemplateColumns=`repeat(${N},1fr)`;$('grid').style.setProperty('--n',N);
  $('ink').setAttribute('viewBox',`0 0 ${N} ${N}`);$('ink').replaceChildren();
@@ -131,7 +133,7 @@ $('grid').onclick=e=>{if(e.detail===0&&e.target.dataset.i)tap(+e.target.dataset.
 async function board(){
  const {top}=await api('top');
  $('top').replaceChildren(...top.map(r=>{
-  const li=item(r.name),s=document.createElement('span');s.textContent=T('Level')+' '+r.level;li.append(s);
+  const li=item(r.name),s=document.createElement('span');s.textContent=T('Levels passed')+': '+r.level;li.append(s);
   if(me&&r.name===myName)li.className='mine';return li;
  }));
 }
@@ -220,8 +222,8 @@ $('account').onsubmit=async e=>{
    const r=ok(await db.auth.signUp({email,password,options:{data:{name},emailRedirectTo:location.origin}}));
    if(!r.session){say('Check your email to confirm your account.');return}
   }else ok(await db.auth.signInWithPassword({email,password}));
-  $('pass').value='';$('auth').close();mode='login';
-  if(mode!=='save'){signedIn=true;await newGame();await board()}
+  const was=mode;$('pass').value='';$('auth').close();mode='login';
+  if(was!=='save'){signedIn=true;await newGame();await board()}
  }catch(x){say(x.message)}
 };
 // Туг дарахад хэл солигдож, тухайн хэлний үгтэй тоглоом шинээр эхэлнэ
